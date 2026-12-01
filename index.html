@@ -1,2 +1,54 @@
 <!doctype html>
-<html><body><p>Autorización completada. Puedes cerrar esta pestaña.</p></body></html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>faceless shorts</title>
+<meta name="description" content="faceless shorts: herramienta propia para publicar vídeos cortos en las cuentas de su propietario.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+<header><img src="icono.png" alt="" onerror="this.remove()"><a href="./">faceless shorts</a></header>
+
+<div class="aviso" id="callback" hidden>
+<strong id="cb-titulo">Autorización completada.</strong>
+<span id="cb-texto">Puedes cerrar esta pestaña y volver a la aplicación. / Authorization complete. You can close this tab.</span>
+</div>
+
+<h1>Vídeos cortos educativos, publicados desde una herramienta propia</h1>
+<p>faceless shorts es una aplicación de escritorio de uso personal. Su propietario la usa para preparar vídeos verticales cortos (divulgación sobre finanzas personales e historias narradas) y publicarlos en sus propias cuentas de TikTok, YouTube e Instagram.</p>
+
+<h2>Cómo funciona</h2>
+<ol>
+<li>El propietario prepara el vídeo en su ordenador: guion, voz, imágenes y montaje.</li>
+<li>Revisa el resultado y decide si se publica.</li>
+<li>Solo tras su aprobación, la aplicación sube el vídeo a su cuenta de TikTok mediante la API oficial (Login Kit y Content Posting API), con el título y la descripción que él ha revisado.</li>
+</ol>
+
+<h2>Qué acceso pide a TikTok</h2>
+<p>La aplicación solo se conecta a la cuenta de TikTok de su propietario, que la autoriza expresamente. Usa ese acceso para publicar sus propios vídeos y consultar datos básicos de su perfil. No accede a cuentas de otras personas, no lee mensajes y no recoge datos de terceros. El acceso puede revocarse en cualquier momento desde la configuración de TikTok.</p>
+
+<h2>Quién está detrás</h2>
+<p>Es un proyecto personal, sin venta de productos ni servicios a terceros. Contacto: <a href="mailto:macaprods@gmail.com">macaprods@gmail.com</a></p>
+
+<div class="idioma" lang="en">
+<h2>English</h2>
+<p>faceless shorts is a personal desktop tool. Its owner uses it to produce short vertical videos (personal-finance education and narrated stories) and publish them to their own TikTok, YouTube and Instagram accounts. Videos are uploaded only after the owner reviews and approves them, through TikTok's official Login Kit and Content Posting API. The app connects only to the owner's own TikTok account, does not access other users' accounts and does not collect third-party data. Access can be revoked at any time from TikTok settings. Contact: <a href="mailto:macaprods@gmail.com">macaprods@gmail.com</a></p>
+</div>
+
+<nav><a href="privacidad.html">Política de privacidad / Privacy Policy</a><a href="terminos.html">Condiciones de uso / Terms of Service</a></nav>
+</main>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  if(!q.has("code")&&!q.has("error"))return;
+  var box=document.getElementById("callback");box.hidden=false;
+  if(q.has("error")){
+    document.getElementById("cb-titulo").textContent="No se completó la autorización. / Authorization was not completed.";
+    document.getElementById("cb-texto").textContent=" "+(q.get("error_description")||q.get("error"));
+  }
+})();
+</script>
+</body>
+</html>
